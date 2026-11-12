@@ -1,12 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  ActivityHistory,
+  AdminLogin,
+  AdminUsers,
+  ApplicationComplete,
+  ReportsAnalytics,
+  ReviewApplication,
+  availabilityText,
+  demoAdmins,
+} from "./sections";
 
 const STEPS = [
   "Personal",
   "Experience",
   "Availability",
   "Documents & Consent",
+  "Review",
 ];
 
 const LANGUAGES = [
@@ -189,11 +200,7 @@ function Field({
           ))}
         </select>
       ) : type === "textarea" ? (
-        <textarea
-          {...props}
-          placeholder={placeholder}
-          maxLength={2000}
-        />
+        <textarea {...props} placeholder={placeholder} maxLength={2000} />
       ) : (
         <input
           {...props}
@@ -301,7 +308,6 @@ function FileField({
     };
 
     const extension = selected.name.split(".").pop().toLowerCase();
-
     const allowed = isPhoto
       ? ["jpg", "jpeg", "png", "webp"]
       : ["jpg", "jpeg", "png", "pdf"];
@@ -354,7 +360,6 @@ function FileField({
 
         <label className="file-button">
           {file ? "Replace" : "Choose file"}
-
           <input
             type="file"
             name={name}
@@ -481,8 +486,7 @@ function Landing({ onApply, onDashboard }) {
               Become a Krinfud <span>Usher</span>
             </h1>
             <p className="hero-description">
-              Be part of the team behind one of TCA’s most important
-              events.
+              Be part of the team behind one of TCA’s most important events.
             </p>
             <button className="button yellow" onClick={onApply}>
               Apply Now
@@ -493,7 +497,6 @@ function Landing({ onApply, onDashboard }) {
         <div className="container">
           <section id="about" className="role-section">
             <h2 className="section-title">About The Role</h2>
-
             <div className="role-grid">
               {roles.map(([icon, title, text]) => (
                 <article key={title} className="role-card">
@@ -511,7 +514,6 @@ function Landing({ onApply, onDashboard }) {
                 <Icon name="shield" />
                 <h2>Requirements</h2>
               </div>
-
               <ul className="requirements-list">
                 {[
                   "Meet the minimum eligible age of 18",
@@ -532,7 +534,6 @@ function Landing({ onApply, onDashboard }) {
                 <Icon name="file" />
                 <h2>Event Information</h2>
               </div>
-
               <dl className="event-details">
                 <dt>Event date</dt>
                 <dd>November 28, 2026</dd>
@@ -546,7 +547,6 @@ function Landing({ onApply, onDashboard }) {
 
           <section id="faq" className="faq-section">
             <h2 className="section-title">FAQ</h2>
-
             {faq.map(([question, answer], index) => (
               <details
                 key={question}
@@ -567,22 +567,16 @@ function Landing({ onApply, onDashboard }) {
       <footer className="footer">
         <div className="container footer-inner">
           <div className="footer-logo">Krinfud Ushers</div>
-
           <div className="footer-copy">
             <h2>
               Ready to Apply? <span>→</span>
             </h2>
             <p>
-              Be part of the team behind one of TCA’s most important
-              events.
+              Be part of the team behind one of TCA’s most important events.
             </p>
           </div>
-
           <div className="footer-actions">
-            <button
-              className="dashboard-link"
-              onClick={onDashboard}
-            >
+            <button className="dashboard-link" onClick={onDashboard}>
               Dashboard preview
             </button>
             <button className="button yellow" onClick={onApply}>
@@ -651,23 +645,18 @@ function demoApplications() {
     ][index % 5],
     status: statuses[index],
     experience: index % 3 !== 0,
-    shift: [
-      "Morning",
-      "Afternoon",
-      "Evening",
-      "No preference",
-    ][index % 4],
+    shift: ["Morning", "Afternoon", "Evening", "No preference"][index % 4],
     from: ["08:00", "12:00", "17:00", "08:00"][index % 4],
     until: ["12:00", "17:00", "22:00", "22:00"][index % 4],
     fullEvent: index % 4 === 3,
-    languages:
-      index % 2
-        ? ["Amharic", "English", "Oromiffa"]
-        : ["Amharic", "English"],
+    languages: index % 2
+      ? ["Amharic", "English", "Oromiffa"]
+      : ["Amharic", "English"],
     birth: `${1997 + (index % 6)}-04-12`,
     gender: index % 2 ? "Male" : "Female",
-    education:
-      index % 2 ? "Bachelor’s degree" : "Certificate / Diploma",
+    education: index % 2
+      ? "Bachelor’s degree"
+      : "Certificate / Diploma",
     occupation: index % 2 ? "Event assistant" : "Student",
     orientation: index % 5 !== 0 ? "Yes" : "No",
     emergencyName: "Demo emergency contact",
@@ -676,6 +665,22 @@ function demoApplications() {
     skills: ["Communication", "Teamwork"],
     notes: "",
     cvVerified: index % 3 === 1,
+    documents: {
+      photo: true,
+      id: index % 4 !== 0,
+      cv: true,
+      proof: index % 3 !== 0,
+    },
+    history: [
+      {
+        id: `initial-${index}`,
+        action: `Sample application: ${statuses[index]}`,
+        actor: "Demo seed data",
+        at: `2026-11-${String(
+          10 - Math.floor(index / 4)
+        ).padStart(2, "0")}T08:00:00Z`,
+      },
+    ],
   }));
 }
 
@@ -754,17 +759,14 @@ function ApplicationCharts({ applications }) {
     ...new Set(applications.map((applicant) => applicant.city)),
   ].map((city) => ({
     city,
-    count: applications.filter(
-      (applicant) => applicant.city === city
-    ).length,
+    count: applications.filter((applicant) => applicant.city === city)
+      .length,
   }));
 
   const highest = Math.max(1, ...cities.map((item) => item.count));
-
   const experienced = applications.filter(
     (applicant) => applicant.experience
   ).length;
-
   const percent = applications.length
     ? Math.round((experienced / applications.length) * 100)
     : 0;
@@ -773,7 +775,6 @@ function ApplicationCharts({ applications }) {
     <div className="chart-grid">
       <section className="dashboard-panel">
         <h2>Applications by city</h2>
-
         <div
           className="city-chart"
           role="img"
@@ -799,7 +800,6 @@ function ApplicationCharts({ applications }) {
 
       <section className="dashboard-panel">
         <h2>Experience distribution</h2>
-
         <div className="experience-chart">
           <div
             className="donut-chart"
@@ -816,7 +816,6 @@ function ApplicationCharts({ applications }) {
               <span>with experience</span>
             </div>
           </div>
-
           <div className="chart-legend">
             <p>
               <i />
@@ -866,10 +865,7 @@ function ApplicantDetails({
       </button>
 
       <section className="applicant-summary">
-        <div className="applicant-avatar">
-          {initials(applicant.name)}
-        </div>
-
+        <div className="applicant-avatar">{initials(applicant.name)}</div>
         <div className="applicant-identity">
           <h2>{applicant.name}</h2>
           <p>
@@ -889,7 +885,6 @@ function ApplicantDetails({
           >
             Shortlist
           </button>
-
           <button
             className="button outline"
             disabled={applicant.status === "Rejected"}
@@ -897,7 +892,6 @@ function ApplicantDetails({
           >
             Reject
           </button>
-
           <label className="status-control">
             Status
             <select
@@ -923,7 +917,6 @@ function ApplicantDetails({
           ["Contact phone", applicant.emergencyPhone],
           ["Relationship", applicant.relationship],
         ])}
-
         {details("Experience", [
           [
             "Ushering",
@@ -936,7 +929,6 @@ function ApplicantDetails({
           ["Languages", applicant.languages.join(", ")],
           ["Skills", applicant.skills.join(", ")],
         ])}
-
         {details("Availability", [
           ["Time", `${applicant.from} – ${applicant.until}`],
           ["Preferred shift", applicant.shift],
@@ -947,9 +939,20 @@ function ApplicantDetails({
 
       <section className="dashboard-panel applicant-documents">
         <h2>Documents</h2>
-
         {[
           ["photo", "Profile photograph", "Verified"],
+          [
+            "id",
+            "ID document",
+            applicant.documents.id ? "Pending verification" : "Missing",
+          ],
+          [
+            "proof",
+            "Proof of experience (optional)",
+            applicant.documents.proof
+              ? "Pending verification"
+              : "Not provided",
+          ],
           [
             "cv",
             "CV",
@@ -960,7 +963,6 @@ function ApplicantDetails({
             <span className="document-icon">
               <Icon name={kind === "photo" ? "users" : "file"} />
             </span>
-
             <div>
               <h3>{label}</h3>
               <p>
@@ -976,9 +978,9 @@ function ApplicantDetails({
                 </span>
               </p>
             </div>
-
             <button
               className="button outline"
+              disabled={!applicant.documents[kind]}
               onClick={() => onPreview(applicant, kind)}
             >
               Preview
@@ -991,48 +993,50 @@ function ApplicantDetails({
         ))}
       </section>
 
-      <section className="internal-notes">
-        <label htmlFor="internal-note">Internal notes</label>
-        <p>
-          Notes stay in this preview and clear when you leave the
-          dashboard or refresh.
-        </p>
-
-        <textarea
-          id="internal-note"
-          placeholder="Add a note about this applicant…"
-          maxLength={2000}
-          value={note}
-          onChange={(event) => {
-            setNote(event.target.value);
-            setSaved(false);
-          }}
-        />
-
-        <div className="notes-actions">
-          <span role="status">
-            {saved
-              ? "Saved for this preview."
-              : `${note.length}/2000 characters`}
-          </span>
-          <button
-            className="button primary"
-            onClick={() => {
-              onSaveNote(applicant.id, note);
-              setSaved(true);
+      <div className="notes-history-grid">
+        <section className="internal-notes">
+          <label htmlFor="internal-note">Internal notes</label>
+          <p>
+            Notes stay in this preview and clear when you leave the
+            dashboard or refresh.
+          </p>
+          <textarea
+            id="internal-note"
+            placeholder="Add a note about this applicant…"
+            maxLength={2000}
+            value={note}
+            onChange={(event) => {
+              setNote(event.target.value);
+              setSaved(false);
             }}
-          >
-            Save note
-          </button>
-        </div>
-      </section>
+          />
+          <div className="notes-actions">
+            <span role="status">
+              {saved
+                ? "Saved for this preview."
+                : `${note.length}/2000 characters`}
+            </span>
+            <button
+              className="button primary"
+              onClick={() => {
+                onSaveNote(applicant.id, note);
+                setSaved(true);
+              }}
+            >
+              Save note
+            </button>
+          </div>
+        </section>
+        <ActivityHistory history={applicant.history} />
+      </div>
     </>
   );
 }
 
-function Dashboard({ onHome }) {
+function Dashboard({ onHome, onLogout }) {
   const [tab, setTab] = useState("overview");
   const [applications, setApplications] = useState(demoApplications);
+  const [admins, setAdmins] = useState(demoAdmins);
 
   const emptyFilters = {
     query: "",
@@ -1058,12 +1062,10 @@ function Dashboard({ onHome }) {
   const perPage = 8;
   const pageCount = Math.max(1, Math.ceil(filtered.length / perPage));
   const currentPage = Math.min(page, pageCount);
-
   const rows = filtered.slice(
     (currentPage - 1) * perPage,
     currentPage * perPage
   );
-
   const activeApplicant = applications.find(
     (applicant) => applicant.id === activeId
   );
@@ -1074,9 +1076,7 @@ function Dashboard({ onHome }) {
 
   const titles = {
     overview: "Recruitment dashboard",
-    applications: activeApplicant
-      ? "Application details"
-      : "Applications",
+    applications: activeApplicant ? "Application details" : "Applications",
     documents: "Documents",
     reports: "Reports & Analytics",
     users: "Admin users",
@@ -1115,11 +1115,24 @@ function Dashboard({ onHome }) {
   function setStatus(ids, status) {
     setApplications((previous) =>
       previous.map((applicant) =>
-        ids.includes(applicant.id)
-          ? { ...applicant, status }
+        ids.includes(applicant.id) && applicant.status !== status
+          ? {
+              ...applicant,
+              status,
+              history: [
+                ...applicant.history,
+                {
+                  id: crypto.randomUUID(),
+                  action: `${applicant.status} → ${status}`,
+                  actor: "Demo admin",
+                  at: new Date().toISOString(),
+                },
+              ],
+            }
           : applicant
       )
     );
+
     setSelected([]);
     setNotice(
       `${ids.length} ${
@@ -1134,14 +1147,12 @@ function Dashboard({ onHome }) {
         type: "text/csv;charset=utf-8;",
       })
     );
-
     const link = document.createElement("a");
     link.href = url;
     link.download = "krinfud-demo-applications.csv";
     document.body.appendChild(link);
     link.click();
     link.remove();
-
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setNotice(`Exported ${items.length} sample applications.`);
   }
@@ -1203,6 +1214,9 @@ function Dashboard({ onHome }) {
 
         <div className="sidebar-bottom">
           <span className="preview-pill">Frontend preview</span>
+          <button className="sidebar-home" onClick={onLogout}>
+            Sign out of demo
+          </button>
           <button className="sidebar-home" onClick={onHome}>
             ← Back to website
           </button>
@@ -1221,18 +1235,17 @@ function Dashboard({ onHome }) {
                 : "Manage your usher recruitment"}
             </p>
           </div>
-
           <div className="admin-profile">
             <span className="avatar">A</span>
-            <span>Admin</span>
+            <span>{admins[0].name}</span>
           </div>
         </header>
 
         <div className="demo-banner">
           <span className="demo-dot" />
           <p>
-            Sample data · Changes are temporary. No applications are
-            sent or saved to a server.
+            Sample data · Changes are temporary. No applications are sent
+            or saved to a server.
           </p>
         </div>
 
@@ -1294,16 +1307,13 @@ function Dashboard({ onHome }) {
                       ))}
                     </tr>
                   </thead>
-
                   <tbody>
                     {applications.slice(0, 5).map((applicant) => (
                       <tr key={applicant.id}>
                         <td>
                           <button
                             className="applicant-link"
-                            onClick={() =>
-                              openApplicant(applicant.id)
-                            }
+                            onClick={() => openApplicant(applicant.id)}
                           >
                             {applicant.name}
                           </button>
@@ -1336,7 +1346,24 @@ function Dashboard({ onHome }) {
                 setApplications((previous) =>
                   previous.map((applicant) =>
                     applicant.id === id
-                      ? { ...applicant, notes }
+                      ? {
+                          ...applicant,
+                          notes,
+                          history:
+                            applicant.notes === notes
+                              ? applicant.history
+                              : [
+                                  ...applicant.history,
+                                  {
+                                    id: crypto.randomUUID(),
+                                    action: notes.trim()
+                                      ? "Internal note updated"
+                                      : "Internal note cleared",
+                                    actor: "Demo admin",
+                                    at: new Date().toISOString(),
+                                  },
+                                ],
+                        }
                       : applicant
                   )
                 )
@@ -1348,11 +1375,8 @@ function Dashboard({ onHome }) {
               <div className="list-heading">
                 <p>
                   {filtered.length}{" "}
-                  {filtered.length === 1
-                    ? "application"
-                    : "applications"}
+                  {filtered.length === 1 ? "application" : "applications"}
                 </p>
-
                 <button
                   className="button outline"
                   disabled={!filtered.length}
@@ -1378,31 +1402,22 @@ function Dashboard({ onHome }) {
                   />
                 </label>
 
+                {filterSelect("status", "Status", APPLICATION_STATUSES)}
                 {filterSelect(
-                  "status",
-                  "Status",
-                  APPLICATION_STATUSES
+                  "city",
+                  "City",
+                  [...new Set(applications.map((item) => item.city))]
                 )}
-
-                {filterSelect("city", "City", [
-                  ...new Set(
-                    applications.map((applicant) => applicant.city)
-                  ),
+                {filterSelect("experience", "Ushering experience", [
+                  "Yes",
+                  "No",
                 ])}
-
-                {filterSelect(
-                  "experience",
-                  "Ushering experience",
-                  ["Yes", "No"]
-                )}
-
                 {filterSelect("availability", "Availability", [
                   "Morning",
                   "Afternoon",
                   "Evening",
                   "No preference",
                 ])}
-
                 {filterSelect("language", "Language", [
                   "Amharic",
                   "English",
@@ -1424,23 +1439,18 @@ function Dashboard({ onHome }) {
               {selected.length > 0 && (
                 <div className="bulk-actions">
                   <strong>{selected.length} selected</strong>
-
                   <button
                     className="button primary"
-                    onClick={() =>
-                      setStatus(selected, "Under review")
-                    }
+                    onClick={() => setStatus(selected, "Under review")}
                   >
                     Mark under review
                   </button>
-
                   <button
                     className="button outline"
                     onClick={() => setStatus(selected, "Rejected")}
                   >
                     Reject selected
                   </button>
-
                   <button
                     className="text-button"
                     onClick={() => setSelected([])}
@@ -1469,15 +1479,12 @@ function Dashboard({ onHome }) {
                           onChange={(event) =>
                             setSelected(
                               event.target.checked
-                                ? filtered.map(
-                                    (applicant) => applicant.id
-                                  )
+                                ? filtered.map((applicant) => applicant.id)
                                 : []
                             )
                           }
                         />
                       </th>
-
                       {[
                         "Profile",
                         "Reference",
@@ -1510,9 +1517,7 @@ function Dashboard({ onHome }) {
                             <input
                               type="checkbox"
                               aria-label={`Select ${applicant.name}`}
-                              checked={selected.includes(
-                                applicant.id
-                              )}
+                              checked={selected.includes(applicant.id)}
                               onChange={(event) =>
                                 setSelected((previous) =>
                                   event.target.checked
@@ -1524,7 +1529,6 @@ function Dashboard({ onHome }) {
                               }
                             />
                           </td>
-
                           <td>
                             <span
                               className="table-avatar"
@@ -1533,37 +1537,28 @@ function Dashboard({ onHome }) {
                               {initials(applicant.name)}
                             </span>
                           </td>
-
                           <td>
                             <button
                               className="applicant-link reference-link"
-                              onClick={() =>
-                                openApplicant(applicant.id)
-                              }
+                              onClick={() => openApplicant(applicant.id)}
                             >
                               {applicant.id}
                             </button>
                           </td>
-
                           <td>
                             <button
                               className="applicant-link"
-                              onClick={() =>
-                                openApplicant(applicant.id)
-                              }
+                              onClick={() => openApplicant(applicant.id)}
                             >
                               {applicant.name}
                             </button>
                           </td>
-
                           <td>{applicant.phone}</td>
                           <td>{applicant.submitted}</td>
                           <td>{applicant.city}</td>
                           <td>{applicant.shift}</td>
                           <td>
-                            <StatusBadge
-                              status={applicant.status}
-                            />
+                            <StatusBadge status={applicant.status} />
                           </td>
                         </tr>
                       ))
@@ -1585,8 +1580,8 @@ function Dashboard({ onHome }) {
                   {filtered.length
                     ? (currentPage - 1) * perPage + 1
                     : 0}
-                  –{Math.min(currentPage * perPage, filtered.length)}{" "}
-                  of {filtered.length}
+                  –{Math.min(currentPage * perPage, filtered.length)} of{" "}
+                  {filtered.length}
                 </p>
 
                 <nav aria-label="Application pages">
@@ -1599,28 +1594,21 @@ function Dashboard({ onHome }) {
                     ‹
                   </button>
 
-                  {Array.from(
-                    { length: pageCount },
-                    (_, index) => (
-                      <button
-                        className={`page-control ${
-                          currentPage === index + 1
-                            ? "current-page"
-                            : ""
-                        }`}
-                        aria-current={
-                          currentPage === index + 1
-                            ? "page"
-                            : undefined
-                        }
-                        aria-label={`Page ${index + 1}`}
-                        key={index}
-                        onClick={() => setPage(index + 1)}
-                      >
-                        {index + 1}
-                      </button>
-                    )
-                  )}
+                  {Array.from({ length: pageCount }, (_, index) => (
+                    <button
+                      className={`page-control ${
+                        currentPage === index + 1 ? "current-page" : ""
+                      }`}
+                      aria-current={
+                        currentPage === index + 1 ? "page" : undefined
+                      }
+                      aria-label={`Page ${index + 1}`}
+                      key={index}
+                      onClick={() => setPage(index + 1)}
+                    >
+                      {index + 1}
+                    </button>
+                  ))}
 
                   <button
                     className="page-control"
@@ -1639,11 +1627,8 @@ function Dashboard({ onHome }) {
           <section className="dashboard-panel">
             <div className="panel-heading">
               <h2>Applicant documents</h2>
-              <span className="helper">
-                Illustrative previews only
-              </span>
+              <span className="helper">Illustrative previews only</span>
             </div>
-
             <div className="table-wrapper">
               <table>
                 <thead>
@@ -1660,16 +1645,13 @@ function Dashboard({ onHome }) {
                     ))}
                   </tr>
                 </thead>
-
                 <tbody>
                   {applications.map((applicant) => (
                     <tr key={applicant.id}>
                       <td>
                         <button
                           className="applicant-link"
-                          onClick={() =>
-                            openApplicant(applicant.id)
-                          }
+                          onClick={() => openApplicant(applicant.id)}
                         >
                           {applicant.name}
                         </button>
@@ -1711,71 +1693,14 @@ function Dashboard({ onHome }) {
         )}
 
         {tab === "reports" && (
-          <>
-            <div className="list-heading">
-              <p>
-                Summary of {applications.length} sample applications
-              </p>
-              <button
-                className="button outline"
-                onClick={() => exportCsv(applications)}
-              >
-                Export all applications
-              </button>
-            </div>
-
-            <ApplicationCharts applications={applications} />
-
-            <section className="dashboard-panel">
-              <h2>Application status breakdown</h2>
-
-              <div className="report-statuses">
-                {APPLICATION_STATUSES.map((status) => (
-                  <div key={status}>
-                    <StatusBadge status={status} />
-                    <strong>
-                      {
-                        applications.filter(
-                          (applicant) => applicant.status === status
-                        ).length
-                      }
-                    </strong>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </>
+          <ReportsAnalytics
+            applications={applications}
+            filteredApplications={filtered}
+          />
         )}
 
         {tab === "users" && (
-          <section className="dashboard-panel">
-            <h2>Preview administrator</h2>
-            <p className="helper space-bottom">
-              This frontend demo has no accounts or authentication.
-              This sample profile illustrates the admin interface.
-            </p>
-
-            <div className="table-wrapper">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">Email</th>
-                    <th scope="col">Role</th>
-                    <th scope="col">Access</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Demo admin</td>
-                    <td>admin@example.com</td>
-                    <td>Recruitment administrator</td>
-                    <td>Local preview</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+          <AdminUsers users={admins} onChange={setAdmins} />
         )}
 
         <dialog
@@ -1788,11 +1713,15 @@ function Dashboard({ onHome }) {
             <>
               <div className="panel-heading">
                 <h2 id="document-preview-title">
-                  {preview.kind === "photo"
-                    ? "Profile photograph"
-                    : "CV preview"}
+                  {
+                    {
+                      photo: "Profile photograph",
+                      cv: "CV preview",
+                      id: "Sample ID document",
+                      proof: "Sample proof of experience",
+                    }[preview.kind]
+                  }
                 </h2>
-
                 <button
                   className="dialog-close"
                   aria-label="Close document preview"
@@ -1813,6 +1742,19 @@ function Dashboard({ onHome }) {
                   <strong>{preview.applicant.name}</strong>
                   <span>Profile photo placeholder</span>
                 </div>
+              ) : preview.kind === "id" || preview.kind === "proof" ? (
+                <div className="sample-photo">
+                  <Icon name="file" />
+                  <strong>
+                    {preview.kind === "id"
+                      ? "ID document placeholder"
+                      : "Experience document placeholder"}
+                  </strong>
+                  <span>
+                    {preview.applicant.name} · Illustration only, not a
+                    real document
+                  </span>
+                </div>
               ) : (
                 <article className="sample-cv">
                   <p className="eyebrow">SAMPLE CV</p>
@@ -1821,23 +1763,19 @@ function Dashboard({ onHome }) {
                     {preview.applicant.email} ·{" "}
                     {preview.applicant.city}
                   </p>
-
                   <h4>Profile</h4>
                   <p>
                     Enthusiastic applicant interested in welcoming
                     guests and supporting event operations.
                   </p>
-
                   <h4>Education</h4>
                   <p>{preview.applicant.education}</p>
-
                   <h4>Experience</h4>
                   <p>
                     {preview.applicant.experience
                       ? "Guest registration and ushering support at conferences and award events."
                       : "Entry-level applicant, ready for orientation and training."}
                   </p>
-
                   <h4>Skills and languages</h4>
                   <p>{preview.applicant.skills.join(" · ")}</p>
                   <p>{preview.applicant.languages.join(" · ")}</p>
@@ -1908,17 +1846,13 @@ function validate(step, draft, files) {
       required
     );
 
-    if (draft.experience === "Yes") {
-      required("experienceDetails");
-    }
+    if (draft.experience === "Yes") required("experienceDetails");
 
     if (!draft.languages.length) {
       errors.languages = "Select at least one language.";
     }
 
-    if (draft.languages.includes("Other")) {
-      required("otherLanguage");
-    }
+    if (draft.languages.includes("Other")) required("otherLanguage");
   }
 
   if (step === 2) {
@@ -1952,13 +1886,8 @@ function validate(step, draft, files) {
   }
 
   if (step === 3) {
-    if (!files.photo) {
-      errors.photo = "Please select a photo.";
-    }
-
-    if (!files.id) {
-      errors.id = "Please select your ID document.";
-    }
+    if (!files.photo) errors.photo = "Please select a photo.";
+    if (!files.id) errors.id = "Please select your ID document.";
 
     if (!draft.privacy) {
       errors.privacy = "Please read and accept the privacy notice.";
@@ -1982,13 +1911,18 @@ export default function Page() {
   const [errors, setErrors] = useState({});
   const [newSkill, setNewSkill] = useState("");
   const [addingSkill, setAddingSkill] = useState(false);
+  const [reviewConfirmed, setReviewConfirmed] = useState(false);
+  const [editingReview, setEditingReview] = useState(false);
+  const [receipt, setReceipt] = useState(null);
 
+  const stepHeading = useRef(null);
   const dialog = useRef(null);
   const form = useRef(null);
   const focusErrors = useRef(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
+    stepHeading.current?.focus();
   }, [view, step]);
 
   useEffect(() => {
@@ -2001,6 +1935,7 @@ export default function Page() {
   }, [errors]);
 
   function update(name, value) {
+    setReviewConfirmed(false);
     setDraft((previous) => ({ ...previous, [name]: value }));
 
     setErrors((previous) =>
@@ -2014,48 +1949,83 @@ export default function Page() {
     );
   }
 
-  function changeStep(next) {
-    if (next > step) {
-      const found = validate(step, draft, files);
-
-      if (Object.keys(found).length) {
-        focusErrors.current = true;
-        setErrors(found);
-        return;
-      }
-    }
-
-    setErrors({});
-    setStep(next);
-  }
-
-  function submit(event) {
-    event.preventDefault();
-
-    const first = step === 3 ? 0 : step;
-
-    for (let index = first; index <= step; index++) {
+  function checkSteps(last) {
+    for (let index = 0; index <= Math.min(last, 3); index++) {
       const found = validate(index, draft, files);
 
       if (Object.keys(found).length) {
         focusErrors.current = true;
         setStep(index);
         setErrors(found);
-        return;
+        return false;
       }
+    }
+
+    return true;
+  }
+
+  function changeStep(next) {
+    if (next > step && !checkSteps(next - 1)) return;
+    setEditingReview(false);
+    setErrors({});
+    setStep(next);
+  }
+
+  function editReview(next) {
+    setReviewConfirmed(false);
+    setEditingReview(true);
+    setErrors({});
+    setStep(next);
+  }
+
+  function resetApplication() {
+    setDraft(emptyDraft());
+    setFiles(emptyFiles());
+    setStep(0);
+    setHighestStep(0);
+    setReviewConfirmed(false);
+    setEditingReview(false);
+    setNewSkill("");
+    setAddingSkill(false);
+    setErrors({});
+  }
+
+  function submit(event) {
+    event.preventDefault();
+
+    if (!checkSteps(editingReview || step === 4 ? 3 : step)) {
+      return;
+    }
+
+    if (step === 4 && !reviewConfirmed) {
+      focusErrors.current = true;
+      setErrors({
+        review: "Confirm that you have reviewed your details.",
+      });
+      return;
     }
 
     setErrors({});
 
-    if (step < 3) {
-      setHighestStep(Math.max(highestStep, step + 1));
-      setStep(step + 1);
+    if (step < 4) {
+      const next = editingReview ? 4 : step + 1;
+      setHighestStep((previous) => Math.max(previous, next));
+      setStep(next);
+      setEditingReview(false);
     } else {
+      setReceipt({
+        reference: `DEMO-TCA-${crypto
+          .randomUUID()
+          .slice(0, 8)
+          .toUpperCase()}`,
+        name: draft.fullName.trim(),
+        availability: availabilityText(draft),
+        shifts: draft.shifts.join(", "),
+        createdAt: new Date().toISOString(),
+      });
+
+      resetApplication();
       setView("success");
-      setDraft(emptyDraft());
-      setFiles(emptyFiles());
-      setStep(0);
-      setHighestStep(0);
     }
   }
 
@@ -2077,6 +2047,7 @@ export default function Page() {
 
     setNewSkill("");
     setAddingSkill(false);
+    setReviewConfirmed(false);
   }
 
   const field = (name, label, extra = {}) => (
@@ -2107,45 +2078,50 @@ export default function Page() {
     return (
       <Landing
         onApply={() => setView("apply")}
-        onDashboard={() => setView("dashboard")}
+        onDashboard={() => setView("login")}
+      />
+    );
+  }
+
+  if (view === "login") {
+    return (
+      <AdminLogin
+        onLogin={() => setView("dashboard")}
+        onHome={() => setView("home")}
       />
     );
   }
 
   if (view === "dashboard") {
-    return <Dashboard onHome={() => setView("home")} />;
+    return (
+      <Dashboard
+        onHome={() => setView("home")}
+        onLogout={() => setView("login")}
+      />
+    );
   }
 
   if (view === "success") {
     return (
-      <main className="application-page">
-        <div className="wizard form-card success-card">
-          <div className="success-icon">
-            <Icon name="check" />
-          </div>
-          <h1>Form preview complete</h1>
-          <p>
-            You have completed all four steps. This front-end version
-            does not send or save your application.
-          </p>
-          <button
-            className="button yellow"
-            onClick={() => setView("home")}
-          >
-            Back to home
-          </button>
-        </div>
-      </main>
+      <ApplicationComplete
+        receipt={receipt}
+        onHome={() => {
+          setReceipt(null);
+          setView("home");
+        }}
+        onRestart={() => {
+          setReceipt(null);
+          resetApplication();
+          setView("apply");
+        }}
+      />
     );
   }
 
   return (
     <main className="application-page">
       <div className="wizard">
-        <button
-          className="back-link"
-          onClick={() => setView("home")}
-        >
+        <button className="back-link" onClick={() => setView("home")}>
           <Icon name="back" />
           Back to Krinfud Ushers
         </button>
@@ -2180,13 +2156,14 @@ export default function Page() {
           onSubmit={submit}
           noValidate
         >
-          <h1>
+          <h1 ref={stepHeading} tabIndex={-1}>
             {
               [
                 "Personal Information",
                 "Experience",
                 "Availability",
                 "Documents & Consent",
+                "Review your application",
               ][step]
             }
           </h1>
@@ -2198,6 +2175,7 @@ export default function Page() {
                 "Tell us about your background. Fields marked optional can be left blank.",
                 "Choose the times you are available and your preferred shifts.",
                 "Select your documents and confirm your information. Photo and ID are required.",
+                "Check your information below. Use Edit to make any changes before finishing.",
               ][step]
             }
           </p>
@@ -2205,30 +2183,21 @@ export default function Page() {
           {step === 0 && (
             <div className="form-grid">
               {field("fullName", "Full Name")}
-
               {field("email", "Email", {
                 type: "email",
                 placeholder: "you@example.com",
               })}
-
               {field("phone", "Phone", {
                 type: "tel",
                 placeholder: "+251",
               })}
-
               {field("birth", "Date of Birth", { type: "date" })}
-
               {field("gender", "Gender", {
                 optional: true,
                 options: ["Male", "Female"],
               })}
-
-              {field("subcity", "Subcity", {
-                placeholder: "e.g. Bole",
-              })}
-
+              {field("subcity", "Subcity", { placeholder: "e.g. Bole" })}
               {field("emergencyName", "Emergency Contact Name")}
-
               {field("emergencyPhone", "Emergency Contact Phone", {
                 type: "tel",
                 placeholder: "+251",
@@ -2296,9 +2265,7 @@ export default function Page() {
                     maxLength={40}
                     placeholder="Enter a skill"
                     value={newSkill}
-                    onChange={(event) =>
-                      setNewSkill(event.target.value)
-                    }
+                    onChange={(event) => setNewSkill(event.target.value)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter") {
                         event.preventDefault();
@@ -2334,19 +2301,16 @@ export default function Page() {
             <>
               <fieldset>
                 <legend>Available time</legend>
-
                 <div className="form-grid">
                   {field("availableFrom", "From", {
                     type: "time",
                     disabled: draft.fullEvent,
                   })}
-
                   {field("availableUntil", "To", {
                     type: "time",
                     disabled: draft.fullEvent,
                   })}
                 </div>
-
                 <p className="helper space-top">
                   {draft.fullEvent
                     ? "You are available from the start of the event until it finishes."
@@ -2363,7 +2327,6 @@ export default function Page() {
                   <strong>Available for the full event</strong>
                   <p>Available from start to finish</p>
                 </div>
-
                 <label className="switch">
                   <input
                     type="checkbox"
@@ -2413,8 +2376,7 @@ export default function Page() {
               {field("notes", "Additional notes", {
                 type: "textarea",
                 optional: true,
-                placeholder:
-                  "Anything else you would like us to know?",
+                placeholder: "Anything else you would like us to know?",
               })}
             </>
           )}
@@ -2436,6 +2398,7 @@ export default function Page() {
                     file={files[name]}
                     error={errors[name]}
                     onChange={(file) => {
+                      setReviewConfirmed(false);
                       setFiles((previous) => ({
                         ...previous,
                         [name]: file,
@@ -2462,7 +2425,6 @@ export default function Page() {
                       errors.privacy ? "privacy-error" : undefined
                     }
                   />
-
                   <span>
                     I have read and accept the{" "}
                     <button
@@ -2494,7 +2456,6 @@ export default function Page() {
                       errors.accuracy ? "accuracy-error" : undefined
                     }
                   />
-
                   <span>
                     I confirm that the information provided in my
                     application is true and complete.
@@ -2515,6 +2476,23 @@ export default function Page() {
             </>
           )}
 
+          {step === 4 && (
+            <ReviewApplication
+              draft={draft}
+              files={files}
+              onEdit={editReview}
+              confirmed={reviewConfirmed}
+              onConfirm={(value) => {
+                setReviewConfirmed(value);
+                setErrors((previous) => ({
+                  ...previous,
+                  review: undefined,
+                }));
+              }}
+              error={errors.review}
+            />
+          )}
+
           <div className="form-actions">
             <button
               type="button"
@@ -2527,12 +2505,16 @@ export default function Page() {
             </button>
 
             <button
-              className={`button ${
-                step === 3 ? "yellow" : "primary"
-              }`}
+              className={`button ${step === 4 ? "yellow" : "primary"}`}
               type="submit"
             >
-              {step === 3 ? "Submit application" : "Continue"}
+              {step === 4
+                ? "Complete application preview"
+                : editingReview
+                  ? "Save & return to review"
+                  : step === 3
+                    ? "Review application"
+                    : "Continue"}
             </button>
           </div>
         </form>
@@ -2541,9 +2523,9 @@ export default function Page() {
           <h2 id="privacy-title">Front-end privacy notice</h2>
           <p>
             This is a design preview. Your answers remain in memory
-            while this page is open. Selected files stay on your
-            device. Nothing is uploaded, sent to a recruitment team,
-            or stored in a database.
+            while this page is open. Selected files stay on your device.
+            Nothing is uploaded, sent to a recruitment team, or stored
+            in a database.
           </p>
           <button
             type="button"

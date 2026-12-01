@@ -1,4 +1,6 @@
 import "./globals.css";
+import "./modern-form.css";
+import "./fullscreen.css";
 
 export const metadata = {
   title: "Krinfud Ushers",

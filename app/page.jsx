@@ -2119,36 +2119,46 @@ export default function Page() {
   }
 
   return (
-    <main className="application-page">
+    <main className="application-page modern-application">
       <div className="wizard">
-        <button className="back-link" onClick={() => setView("home")}>
-          <Icon name="back" />
-          Back to Krinfud Ushers
-        </button>
+        <header className="application-brandbar">
+          <div className="application-topline">
+            <button className="application-wordmark" onClick={() => setView("home")} aria-label="Krinfud Ushers home">+krinfud</button>
+            <span className="application-edition">CREW APPLICATION</span>
+            <button className="back-link" onClick={() => setView("home")}>Back to overview</button>
+          </div>
+          <h2 className="application-display">Join the crew.</h2>
+          <nav aria-label="Application progress" className="application-progress">
+            <ol>
+              {STEPS.map((title, index) => (
+                <li key={title}>
+                  <button
+                    type="button"
+                    className={`progress-stop ${index === step ? "active" : index < step ? "completed" : ""}`}
+                    disabled={index > highestStep}
+                    aria-current={index === step ? "step" : undefined}
+                    aria-label={`Step ${index + 1}: ${title}`}
+                    onClick={() => changeStep(index)}
+                  >
+                    <span className="progress-line" aria-hidden="true" />
+                    <span className="progress-label">{["Personal", "Experience", "Availability", "Documents", "Review"][index]}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </header>
 
-        <nav aria-label="Application progress">
-          <ol className="steps">
-            {STEPS.map((title, index) => (
-              <li key={title}>
-                <button
-                  type="button"
-                  className={`step-button ${
-                    index === step
-                      ? "active"
-                      : index < step
-                        ? "completed"
-                        : ""
-                  }`}
-                  disabled={index > highestStep}
-                  aria-current={index === step ? "step" : undefined}
-                  onClick={() => changeStep(index)}
-                >
-                  {index < step ? "✓" : `${index + 1}.`} {title}
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <aside className="application-intro">
+          <span className="intro-eyebrow">GOOD PEOPLE. GREAT EVENTS.</span>
+          <h2>Make an<br />entrance.</h2>
+          <p>Bring your energy to the team behind the experience. Every welcome, every detail, every moment counts.</p>
+          <div className="intro-role"><Icon name="users" /><span>Welcome guests.<br /><small>Be the first friendly face.</small></span></div>
+          <div className="intro-role"><Icon name="handshake" /><span>Support the team.<br /><small>Help the event run smoothly.</small></span></div>
+          <div className="intro-role"><Icon name="calendar" /><span>Be part of the moment.<br /><small>Create an experience to remember.</small></span></div>
+          <div className="intro-note"><span>BEFORE YOU START</span><p>Keep your photo and ID ready. You can review your details before finishing.</p></div>
+          <div className="crew-print" aria-hidden="true"><span>KRINFUD / USHERS</span><strong>PEOPLE<br />MAKE THE<br /><em>EVENT.</em></strong><span>YOUR ENERGY BELONGS HERE.</span></div>
+        </aside>
 
         <form
           ref={form}
@@ -2156,14 +2166,20 @@ export default function Page() {
           onSubmit={submit}
           noValidate
         >
+          <div className="application-step-meta">
+            <span>YOUR APPLICATION</span>
+            <span>Step <strong>{String(step + 1).padStart(2, "0")}</strong> / {String(STEPS.length).padStart(2, "0")}</span>
+          </div>
+
+          <div className="application-body" key={step}>
           <h1 ref={stepHeading} tabIndex={-1}>
             {
               [
-                "Personal Information",
-                "Experience",
-                "Availability",
-                "Documents & Consent",
-                "Review your application",
+                "Tell us about yourself.",
+                "Show us your strengths.",
+                "Your availability.",
+                "The finishing touches.",
+                "Review your details.",
               ][step]
             }
           </h1>
@@ -2171,18 +2187,18 @@ export default function Page() {
           <p className="form-description">
             {
               [
-                "Let’s start with a little about you.",
-                "Tell us about your background. Fields marked optional can be left blank.",
-                "Choose the times you are available and your preferred shifts.",
-                "Select your documents and confirm your information. Photo and ID are required.",
-                "Check your information below. Use Edit to make any changes before finishing.",
+                "Great events start with great people. Tell us a little about yourself.",
+                "Share your experience, skills and the languages you speak.",
+                "Choose your available hours and the shifts that work for you.",
+                "Add your photo and ID, then check the confirmations below.",
+                "Take a moment to check your details. You can still edit anything.",
               ][step]
             }
           </p>
 
           {step === 0 && (
             <div className="form-grid">
-              {field("fullName", "Full Name")}
+              {field("fullName", "Full Name", { placeholder: "Your full name" })}
               {field("email", "Email", {
                 type: "email",
                 placeholder: "you@example.com",
@@ -2192,11 +2208,9 @@ export default function Page() {
                 placeholder: "+251",
               })}
               {field("birth", "Date of Birth", { type: "date" })}
-              {field("gender", "Gender", {
-                optional: true,
-                options: ["Male", "Female"],
-              })}
+              <div className="gender-field">{choices("gender", "Gender (optional)", ["Male", "Female"], true)}</div>
               {field("subcity", "Subcity", { placeholder: "e.g. Bole" })}
+              <div className="form-section-label"><span>Emergency contact</span><span>Someone we can reach if needed</span></div>
               {field("emergencyName", "Emergency Contact Name")}
               {field("emergencyPhone", "Emergency Contact Phone", {
                 type: "tel",
@@ -2493,7 +2507,10 @@ export default function Page() {
             />
           )}
 
+          </div>
           <div className="form-actions">
+            <span className="form-action-hint">{step === 4 ? "One last check." : "A little closer to the team."}</span>
+            <div className="form-action-buttons">
             <button
               type="button"
               className="button outline"
@@ -2516,8 +2533,11 @@ export default function Page() {
                     ? "Review application"
                     : "Continue"}
             </button>
+            </div>
           </div>
         </form>
+
+        <footer className="application-footer"><strong>+krinfud</strong><span>Good people. Great events.</span><span>USHERS / APPLICATION</span></footer>
 
         <dialog ref={dialog} aria-labelledby="privacy-title">
           <h2 id="privacy-title">Front-end privacy notice</h2>

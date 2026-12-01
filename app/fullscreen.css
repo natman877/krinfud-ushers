@@ -1,0 +1,256 @@
+/* Load after globals.css and modern-form.css in app/layout.jsx. */
+
+:root {
+  --paper: #e6ded4;
+  --canvas: #e6ded4;
+  --ink: #302225;
+  --primary: #8c2432;
+  --dark: #510d15;
+  --yellow: #ffda00;
+  --muted: #6c5754;
+  --border: #b2a39e;
+  --page-gutter: clamp(24px, 5vw, 100px);
+  --display-font: Impact, "Arial Narrow", "Open Sans Condensed", sans-serif;
+}
+
+html { min-height: 100%; background: var(--paper); }
+body, body:has(> .header) {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Full-width application, without the centered outer card. */
+.modern-application {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+}
+.modern-application .wizard {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 36px var(--page-gutter) 28px;
+  border: 0;
+  border-radius: 0;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  column-gap: clamp(32px, 6vw, 120px);
+}
+.application-display {
+  font-family: var(--display-font);
+  font-size: clamp(64px, 12vw, 224px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.035em;
+  margin: 40px 0 32px;
+  color: var(--dark);
+}
+.application-wordmark, .application-footer strong {
+  font-family: var(--display-font);
+  font-weight: 900;
+  letter-spacing: -.5px;
+}
+.application-intro h2 {
+  font-family: var(--display-font);
+  font-weight: 900;
+  font-size: clamp(42px, 4vw, 68px);
+}
+.application-intro > p { max-width: 440px; }
+.modern-application .form-card { width: 100%; max-width: none; min-width: 0; }
+.modern-application .form-card h1 { font-weight: 900; }
+.modern-application .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Homepage: the same paper, headings, lines and buttons. */
+.header {
+  height: auto;
+  min-height: 96px;
+  padding: 24px 0;
+  background: var(--paper);
+}
+.header .container, #top .container, .footer .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: var(--page-gutter);
+}
+.header-inner { flex-wrap: wrap; gap: 20px; }
+.logo, .footer-logo {
+  font-family: var(--display-font);
+  font-weight: 900;
+  font-size: 30px;
+  letter-spacing: -.5px;
+  color: var(--ink);
+}
+.navigation { gap: 24px; font-size: 14px; }
+.navigation a { text-decoration: underline; text-underline-offset: 6px; }
+.hero {
+  min-height: auto;
+  padding: 54px 0 52px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+}
+.hero .container {
+  padding-bottom: 44px;
+  position: relative;
+}
+.hero .container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: var(--page-gutter);
+  right: var(--page-gutter);
+  border-bottom: 1px solid var(--ink);
+}
+.hero .eyebrow {
+  display: inline-block;
+  margin-bottom: 28px;
+  padding: 6px 10px;
+  border: 1px solid var(--ink);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  max-width: none;
+  margin: 0 0 28px;
+  font-family: var(--display-font);
+  font-size: clamp(60px, 8vw, 168px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  color: var(--dark);
+  overflow-wrap: normal;
+}
+.hero h1 span {
+  color: var(--dark);
+  background: linear-gradient(transparent 84%, var(--yellow) 84%, var(--yellow) 95%, transparent 95%);
+}
+.hero-description { max-width: 620px; color: var(--muted); font-size: 18px; margin-bottom: 28px; }
+.section-title, .info-title h2, .footer-copy h2 {
+  font-family: var(--display-font);
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -.025em;
+}
+.section-title { text-align: left; font-size: clamp(36px, 3vw, 54px); margin-bottom: 32px; }
+.role-section { padding-top: 0; }
+.role-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.role-card { text-align: left; padding: 10px 0 28px; border-bottom: 1px solid var(--border); }
+.role-card > .icon { width: 32px; height: 32px; margin-bottom: 20px; color: var(--primary); }
+.role-card h3 { font-size: 18px; line-height: 1.4; margin-bottom: 10px; }
+.role-card p { font-size: 16px; color: var(--muted); }
+.info-grid { gap: 48px; padding-top: 48px; }
+.info-card { padding: 28px 0 0; background: transparent; border-top: 1px solid var(--ink); }
+.info-title h2 { font-size: 34px; }
+.info-title .icon, .requirements-list .icon { color: var(--primary); }
+.requirements-list { padding: 0; }
+.requirements-list li { font-size: 16px; margin-bottom: 14px; }
+.event-details { font-size: 16px; grid-template-columns: 110px minmax(0, 1fr); }
+.event-details dd { color: var(--muted); overflow-wrap: anywhere; }
+.faq-section { max-width: none; margin: 56px 0; }
+.faq-item { padding: 0; margin: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+.faq-item summary { padding: 20px 0; font-size: 17px; font-weight: 600; }
+.faq-item p { font-size: 16px; max-width: 800px; color: var(--muted); }
+.footer { padding: 30px 0; background: var(--paper); color: var(--ink); border-top: 1px solid var(--ink); }
+.footer-inner { flex-wrap: wrap; gap: 28px; }
+.footer-copy h2 { font-size: 34px; }
+.footer-copy h2 span { display: none; }
+.footer-copy p { max-width: 440px; color: var(--muted); font-size: 14px; }
+.dashboard-link { color: var(--primary); font-size: 14px; text-decoration: underline; }
+
+.button, .dashboard .button {
+  min-height: 44px;
+  border-radius: 0;
+  padding: 11px 20px;
+  font-size: 14px;
+}
+.button.primary, .button.yellow {
+  color: white;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  box-shadow: 3px 3px 0 var(--yellow);
+}
+.button.primary:hover, .button.yellow:hover { background: var(--dark); border-color: var(--dark); transform: none; }
+.button.outline { background: transparent; border-color: var(--border); color: var(--ink); }
+
+/* The remaining screens also fill the browser. */
+.dashboard, .login-page, .completion-page {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+}
+.dashboard-main { max-width: none; }
+.dashboard .sidebar { height: 100vh; }
+.login-page, .completion-page { padding: 36px var(--page-gutter); }
+
+@media (max-width: 900px) {
+  .header-inner { position: relative; }
+  .header .logo { margin-right: auto; }
+  .menu-button { display: inline-flex; }
+  .navigation {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: var(--page-gutter);
+    right: var(--page-gutter);
+    z-index: 20;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--yellow);
+  }
+  .navigation.open { display: flex; }
+  .navigation > a { font-size: 16px; padding: 8px 0; }
+  .role-grid { grid-template-columns: 1fr 1fr; }
+  .modern-application .wizard { column-gap: 32px; }
+  .modern-application .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 800px) {
+  .dashboard .sidebar { height: auto; }
+}
+
+@media (max-width: 680px) {
+  :root { --page-gutter: 22px; }
+  .header { min-height: 76px; padding: 18px 0; }
+  .logo { font-size: 26px; }
+  .hero { padding: 30px 0 32px; }
+  .hero h1 { font-size: clamp(48px, 11vw, 74px); }
+  .hero-description { font-size: 16px; }
+  .hero .eyebrow { letter-spacing: .6px; }
+  .modern-application .wizard { grid-template-columns: 1fr; padding: 24px var(--page-gutter); }
+  .application-display { font-size: clamp(44px, 12vw, 80px); white-space: normal; margin: 28px 0 24px; }
+  .application-intro h2 { font-size: 36px; }
+  .modern-application .form-card { grid-column: 1; }
+  .info-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 32px; }
+  .footer-inner { display: grid; }
+  .footer-actions { justify-items: start; }
+  .login-page, .completion-page { padding: 24px var(--page-gutter); }
+}
+
+@media (max-width: 420px) {
+  .role-grid { grid-template-columns: 1fr; gap: 20px; }
+  .event-details { grid-template-columns: 1fr; gap: 4px; }
+  .event-details dd { margin-bottom: 12px; }
+}

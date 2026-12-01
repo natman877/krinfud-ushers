@@ -1,0 +1,952 @@
+/* KRINFUD USHERS — EDITORIAL APPLICATION DESIGN */
+
+.modern-application {
+  --paper: #e6ded4;
+  --ink: #302225;
+  --line: #b2a39e;
+  --primary: #8c2432;
+  --dark: #510d15;
+  --yellow: #ffda00;
+
+  min-height: 100vh;
+  padding: 32px;
+  background: #f1eae1;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* PAGE FRAME */
+
+.modern-application .wizard {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.84fr)
+    minmax(0, 1.16fr);
+  gap: 0 80px;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 38px 54px 25px;
+  border: 4px solid var(--ink);
+  border-radius: 25px;
+  background: var(--paper);
+}
+
+/* TOP HEADER */
+
+.application-brandbar {
+  grid-column: 1 / -1;
+  padding: 0;
+  margin: 0 0 40px;
+}
+
+.application-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.application-wordmark {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-family:
+    Impact,
+    "Arial Narrow",
+    "Open Sans Condensed",
+    sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.application-edition {
+  border: 1px solid var(--ink);
+  padding: 6px 10px;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  line-height: 1;
+}
+
+.modern-application .back-link {
+  margin: 0;
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.application-display {
+  margin: 30px 0 28px;
+  color: var(--dark);
+  font-family:
+    Impact,
+    "Arial Narrow",
+    "Open Sans Condensed",
+    sans-serif;
+  font-size: clamp(70px, 13.5vw, 178px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -5px;
+  white-space: nowrap;
+}
+
+/* STEP NAVIGATION */
+
+.application-progress {
+  border-bottom: 1px solid var(--ink);
+  padding: 0 0 25px;
+}
+
+.application-progress ol {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.progress-stop {
+  position: relative;
+  min-height: 36px;
+  background: none;
+  border: 0;
+  padding: 7px 4px;
+  color: #736361;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.progress-stop:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.progress-label {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-line {
+  position: absolute;
+  height: 1px;
+  background: #9b8985;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+}
+
+.progress-stop.active {
+  color: var(--dark);
+  font-weight: 700;
+}
+
+.progress-stop.active .progress-line {
+  height: 8px;
+  bottom: 6px;
+  background: var(--yellow);
+  left: -3px;
+  right: -3px;
+}
+
+.progress-stop.completed {
+  color: var(--primary);
+}
+
+.progress-stop.completed .progress-line {
+  background: var(--primary);
+}
+
+.progress-stop:not(:disabled):hover {
+  color: var(--dark);
+}
+
+/* LEFT INTRODUCTION */
+
+.application-intro {
+  padding: 3px 0 42px;
+}
+
+.intro-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--primary);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+}
+
+.application-intro h2 {
+  margin: 0 0 19px;
+  font-family:
+    Impact,
+    "Arial Narrow",
+    "Open Sans Condensed",
+    sans-serif;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -1.5px;
+}
+
+.application-intro > p {
+  max-width: 310px;
+  margin-bottom: 30px;
+  font-size: 16px;
+  color: #655452;
+  line-height: 1.65;
+}
+
+.intro-role {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  margin: 0 0 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.intro-role .icon {
+  width: 21px;
+  height: 21px;
+  margin-top: 3px;
+  color: var(--primary);
+}
+
+.intro-role small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #776360;
+}
+
+.intro-note {
+  border-top: 1px solid var(--line);
+  margin-top: 29px;
+  padding-top: 18px;
+  max-width: 310px;
+}
+
+.intro-note > span {
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+}
+
+.intro-note p {
+  margin: 8px 0 24px;
+  color: #655452;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* TYPOGRAPHIC BRAND PANEL */
+
+.crew-print {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(290px, 100%);
+  height: 250px;
+  padding: 20px 22px;
+  background: var(--primary);
+  color: var(--paper);
+}
+
+.crew-print > span {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+}
+
+.crew-print strong {
+  font-family:
+    Impact,
+    "Arial Narrow",
+    "Open Sans Condensed",
+    sans-serif;
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 0.97;
+  letter-spacing: -1px;
+}
+
+.crew-print em {
+  color: var(--yellow);
+  font-style: normal;
+}
+
+/* APPLICATION CONTENT */
+
+.modern-application .form-card {
+  grid-column: 2;
+  align-self: start;
+  padding: 0 0 42px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.application-step-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 3px 0 17px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #6b5554;
+}
+
+.application-step-meta strong {
+  color: var(--primary);
+}
+
+.modern-application .form-card h1 {
+  font-family:
+    Impact,
+    "Arial Narrow",
+    "Open Sans Condensed",
+    sans-serif;
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: -0.7px;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.modern-application .form-card h1:focus {
+  outline: none;
+}
+
+.modern-application .form-description {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #6c5754;
+  margin-bottom: 25px;
+}
+
+.modern-application .form-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 18px;
+}
+
+.modern-application .field {
+  gap: 7px;
+}
+
+.modern-application .field > label,
+.modern-application legend {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--ink);
+}
+
+.modern-application .optional {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #7b6661;
+}
+
+/* INPUTS */
+
+.modern-application input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.modern-application select,
+.modern-application textarea {
+  min-height: 45px;
+  border: 1px solid #bdafa5;
+  border-radius: 0;
+  padding: 10px 11px;
+  background: #ded5cb;
+  box-shadow: inset 0 0 0 2px #e6ded466;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.modern-application input::placeholder,
+.modern-application textarea::placeholder {
+  color: #8e7b73;
+  opacity: 1;
+}
+
+.modern-application input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.modern-application select:focus,
+.modern-application textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+  background-color: #eee6dd;
+}
+
+.modern-application select {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23510d15' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+}
+
+.modern-application textarea {
+  min-height: 130px;
+}
+
+.modern-application input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modern-application [aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]) {
+  border-color: var(--primary);
+}
+
+.modern-application fieldset {
+  margin: 0 0 22px;
+}
+
+.modern-application legend {
+  margin-bottom: 10px;
+}
+
+.modern-application .gender-field fieldset {
+  margin: 0;
+}
+
+.modern-application .gender-field legend {
+  margin-bottom: 7px;
+}
+
+/* SELECTABLE OPTIONS */
+
+.modern-application .choices {
+  gap: 8px;
+}
+
+.modern-application .radio-choice,
+.modern-application .chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #bba89f;
+  border-radius: 0;
+  min-height: 39px;
+  padding: 8px 11px;
+  background: transparent;
+  color: #6c5051;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.modern-application .gender-field .radio-choice {
+  min-height: 45px;
+  flex: 1;
+}
+
+.modern-application .radio-choice input,
+.modern-application .chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.modern-application .radio-choice::before,
+.modern-application .chip::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  border: 1px solid #a88d84;
+}
+
+.modern-application .radio-choice:has(input:checked),
+.modern-application .chip:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+.modern-application .radio-choice:has(input:checked)::before,
+.modern-application .chip:has(input:checked)::before {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  box-shadow: inset 0 0 0 3px var(--primary);
+}
+
+.modern-application .radio-choice:has(input:focus-visible),
+.modern-application .chip:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* SECTION DIVIDER */
+
+.form-section-label {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+  padding-top: 19px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-section-label span:last-child {
+  font-size: 12px;
+  font-weight: 400;
+  color: #78615c;
+}
+
+/* BUTTONS */
+
+.modern-application .form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.form-action-hint {
+  font-size: 12px;
+  color: #78615c;
+}
+
+.form-action-buttons {
+  display: flex;
+  gap: 9px;
+  margin-left: auto;
+}
+
+.modern-application .button {
+  min-height: 43px;
+  padding: 11px 19px;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.modern-application .button.primary,
+.modern-application .button.yellow {
+  background: var(--primary);
+  color: white;
+  border: 1px solid var(--primary);
+  box-shadow: 3px 3px 0 var(--yellow);
+}
+
+.modern-application .button.primary:hover,
+.modern-application .button.yellow:hover {
+  background: var(--dark);
+  border-color: var(--dark);
+}
+
+.modern-application .button.outline {
+  color: var(--ink);
+  background: transparent;
+  border-color: #b5a296;
+}
+
+.modern-application .button.outline:hover {
+  border-color: var(--primary);
+}
+
+.modern-application .form-actions .button {
+  min-width: 75px;
+}
+
+.modern-application .add-skill {
+  margin-top: 0;
+  min-height: 33px;
+  padding: 7px 12px;
+  font-size: 13px;
+  border-style: dashed;
+}
+
+/* EXPERIENCE AND AVAILABILITY */
+
+.modern-application .experience-details {
+  background: #eadfc9;
+  border-radius: 0;
+  border-left: 3px solid var(--primary);
+  padding: 15px;
+}
+
+.modern-application .full-event {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #ded4c8;
+}
+
+.modern-application .full-event strong {
+  font-size: 14px;
+  color: var(--dark);
+}
+
+.modern-application .full-event p {
+  font-size: 13px;
+  color: #77605a;
+}
+
+.modern-application .helper,
+.modern-application .error {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.modern-application .error {
+  margin-top: 4px;
+}
+
+/* DOCUMENTS */
+
+.modern-application .upload-list {
+  gap: 13px;
+}
+
+.modern-application .upload-row {
+  padding: 15px 0;
+  gap: 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.modern-application .upload-row.selected {
+  background: #e0d2c7;
+}
+
+.modern-application .upload-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 0;
+  color: var(--primary);
+  background: transparent;
+}
+
+.modern-application .upload-info {
+  min-width: 0;
+}
+
+.modern-application .upload-info h3 {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.modern-application .upload-info p {
+  font-size: 12px;
+  color: #77605a;
+  overflow-wrap: anywhere;
+}
+
+.modern-application .file-button {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 8px 10px;
+  min-height: 35px;
+  color: var(--ink);
+  font-size: 13px;
+  background: transparent;
+}
+
+/* CONSENT AND REVIEW */
+
+.modern-application .consents {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.modern-application .consents label {
+  font-size: 14px;
+  color: #604d49;
+}
+
+.modern-application .consents input {
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+}
+
+.modern-application .text-button {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.modern-application .review-group {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 0 20px;
+  background: transparent;
+}
+
+.modern-application .review-group h2 {
+  font-family:
+    Impact,
+    "Arial Narrow",
+    "Open Sans Condensed",
+    sans-serif;
+  font-size: 23px;
+}
+
+.modern-application .review-group dt {
+  font-size: 13px;
+  color: #77605a;
+}
+
+.modern-application .review-group dd {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.modern-application .review-confirmation {
+  border-radius: 0;
+  background: #eadfc9;
+}
+
+/* FOOTER */
+
+.application-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 23px;
+  border-top: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.application-footer strong {
+  font-family:
+    Impact,
+    "Arial Narrow",
+    "Open Sans Condensed",
+    sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.application-footer > span {
+  font-size: 12px;
+}
+
+.application-footer > span:last-child {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* PRIVACY DIALOG */
+
+.modern-application dialog {
+  width: min(490px, calc(100% - 32px));
+  padding: 28px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.modern-application dialog p {
+  margin: 14px 0 24px;
+  font-size: 16px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .modern-application {
+    padding: 20px;
+  }
+
+  .modern-application .wizard {
+    padding: 30px;
+    gap: 0 40px;
+  }
+
+  .application-display {
+    font-size: 13vw;
+    letter-spacing: -3px;
+  }
+
+  .modern-application .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-action-hint {
+    display: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+  .modern-application {
+    padding: 12px;
+  }
+
+  .modern-application .wizard {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+    border-width: 3px;
+    border-radius: 18px;
+  }
+
+  .application-brandbar {
+    margin-bottom: 26px;
+  }
+
+  .application-wordmark {
+    font-size: 26px;
+  }
+
+  .application-topline {
+    gap: 12px;
+  }
+
+  .application-edition {
+    display: none;
+  }
+
+  .modern-application .back-link {
+    font-size: 13px;
+  }
+
+  .application-display {
+    font-size: clamp(50px, 14vw, 90px);
+    letter-spacing: -2px;
+    margin: 30px 0 23px;
+  }
+
+  .application-progress {
+    padding-bottom: 17px;
+  }
+
+  .application-progress ol {
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .progress-stop {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+
+  .progress-line {
+    left: 0;
+    right: 0;
+  }
+
+  .application-intro {
+    padding-bottom: 25px;
+  }
+
+  .intro-eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .application-intro h2 {
+    font-size: 33px;
+    margin-bottom: 12px;
+  }
+
+  .application-intro > p {
+    max-width: 100%;
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .intro-role,
+  .intro-note,
+  .crew-print {
+    display: none;
+  }
+
+  .modern-application .form-card {
+    grid-column: 1;
+    border-top: 1px solid var(--line);
+    padding-top: 23px;
+    padding-bottom: 32px;
+  }
+
+  .modern-application .form-card h1 {
+    font-size: 30px;
+  }
+
+  .modern-application .form-description {
+    font-size: 16px;
+  }
+
+  .modern-application .form-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .modern-application .form-actions {
+    margin-top: 24px;
+  }
+
+  .form-action-buttons {
+    width: 100%;
+  }
+
+  .modern-application .form-actions button[type="submit"] {
+    flex: 1;
+  }
+
+  .form-section-label {
+    flex-direction: column;
+  }
+
+  .modern-application .upload-row {
+    flex-wrap: wrap;
+  }
+
+  .modern-application .upload-info {
+    flex: 1;
+  }
+
+  .modern-application .file-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .application-footer {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .application-footer > span:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern-application *,
+  .modern-application *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+}
